@@ -48,6 +48,13 @@ Defending the approach:
 the structure of the stack ensures that for any given day if there is a larger temperature that comes in on a later date and no earlier it will certainly be removed. or in other words, the stack will contain a non decreasing order in its lifetime, that also holds as an invariant in the for loop.
 
 I'm sure i might have missed some edge cases but to the best of my ability i've provided an adequate solution that should be sufficient to pass the provided test cases
+
+Outcome: ran flawlessly(for once:D)
+runtime 75ms(doesn't mean much to me)
+space and time complexity analysis for my solution:
+looping over every temperature is a minimum requirement no getting around that, the inner while loop iterates until its either empty or current temperatures are larger then itself. 
+the way i see it or the way it stands, the worst case we'll pop every element we append to the list. so that inner loop will at most run n times throughout the codes lifespan,  so its O(n+n) -> O(n) time
+Space complexity, our stack can grow to be the size of the input list if there isn't any temperature that would reduce its size ever coming so auxiliary space complexit shows as O(n) as well
 """
 class Solution:
     def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
@@ -55,23 +62,9 @@ class Solution:
         stack = []
         ans = [0]*n
         for i in range(n):
-            
             while stack and temperatures[i]>temperatures[stack[-1]]:
                 resolved = stack.pop()
                 ans[resolved] = i-resolved
             stack.append(i)
         return ans
-
-
-
-
-
-
-
-
-
-
-
-
-
 
